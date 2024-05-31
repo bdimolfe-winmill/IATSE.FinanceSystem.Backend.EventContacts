@@ -54,5 +54,7 @@ namespace IATSE.EventContacts.Repository
         }
         public DbSet<Entities.Queries.SpEventContactSearchResult> SpEventContactSearchResults { get; set; }
         public DbSet<Entities.Queries.SpEventContactResult> SpEventContactResults { get; set; }
+        public DbSet<Entities.Queries.SpAddEventContactResult> SpAddEventContactResults { get; set; }
+        public DbSet<Entities.Queries.SpUpdateEventContactResult> SpUpdateEventContactResults { get; set; }
     }
 }
