@@ -13,6 +13,8 @@ namespace IATSE.EventContacts.Repository
         {
             Queries.SpEventContactSearchResultModel.Build(modelBuilder); 
             Queries.SpEventContactResultModel.Build(modelBuilder); 
+            Queries.SpAddEventContactResultModel.Build(modelBuilder);
+            Queries.SpUpdateEventContactResultModel.Build(modelBuilder);
         }
     }
 }
