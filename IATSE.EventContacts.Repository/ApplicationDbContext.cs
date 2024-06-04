@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace IATSE.EventContacts.Repository
 {
-    public class ApplicationDbContext:DbContext
+    public class ApplicationDbContext : DbContext
     {
         protected readonly IConfiguration _configuration;
 
@@ -56,5 +56,9 @@ namespace IATSE.EventContacts.Repository
         public DbSet<Entities.Queries.SpEventContactResult> SpEventContactResults { get; set; }
         public DbSet<Entities.Queries.SpAddEventContactResult> SpAddEventContactResults { get; set; }
         public DbSet<Entities.Queries.SpUpdateEventContactResult> SpUpdateEventContactResults { get; set; }
+        public DbSet<Entities.Queries.SpGetEventContactEventsResult> SpGetEventContactEventsResults { get; set; }
+        public DbSet<Entities.Queries.SpAddEventContactEventResult> SpAddEventContactEventResults { get; set; }
+        public DbSet<Entities.Queries.SpUpdateEventContactEventResult> SpUpdateEventContactEventResults { get; set; }
+        public DbSet<Entities.Queries.SpDeleteEventContactEventResult> SpDeleteEventContactEventResults { get; set; }
     }
 }

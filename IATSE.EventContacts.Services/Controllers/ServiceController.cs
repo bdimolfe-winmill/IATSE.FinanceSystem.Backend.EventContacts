@@ -11,7 +11,7 @@ namespace IATSE.EventContacts.Services.Controllers
         [EnableQuery(MaxExpansionDepth = 5)]
         public ActionResult<String> Version()
         {
-            return Ok("2.0.15.3");
+            return Ok("2.0.15.4");
         }
     }
 }
