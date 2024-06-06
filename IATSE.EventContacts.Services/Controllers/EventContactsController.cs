@@ -35,7 +35,7 @@ namespace IATSE.EventContacts.Services.Controllers
 
                 parameters.Add(new SqlParameter { ParameterName = "Email", Value = entity.Email != null ? entity.Email : null, IsNullable = true, SqlValue = entity.Email != null ? entity.Email : DBNull.Value });
 
-                parameters.Add(new SqlParameter { ParameterName = "EventTitle", Value = entity.EventTitle != null ? entity.EventTitle : null, IsNullable = true, SqlValue = entity.EventTitle != null ? entity.EventTitle : DBNull.Value });
+                parameters.Add(new SqlParameter { ParameterName = "EventTitle", Value = entity.EventTitle != null ? entity.EventTitle : "", IsNullable = true, SqlValue = entity.EventTitle != null ? entity.EventTitle : "" });
                 parameters.Add(new SqlParameter { ParameterName = "Address1", Value = entity.Address1 != null ? entity.Address1 : null, IsNullable = true, SqlValue = entity.Address1 != null ? entity.Address1 : DBNull.Value });
                 parameters.Add(new SqlParameter { ParameterName = "Address2", Value = entity.Address2 != null ? entity.Address2 : null, IsNullable = true, SqlValue = entity.Address2 != null ? entity.Address2 : DBNull.Value });
                 parameters.Add(new SqlParameter { ParameterName = "City", Value = entity.City != null ? entity.City : null, IsNullable = true, SqlValue = entity.City != null ? entity.City : DBNull.Value });
