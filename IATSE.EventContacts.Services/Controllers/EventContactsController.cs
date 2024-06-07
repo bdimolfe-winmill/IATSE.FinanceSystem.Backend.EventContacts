@@ -1,4 +1,5 @@
 ﻿using IATSE.EventContacts.Repository;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OData.Query;
 using Microsoft.Data.SqlClient;
@@ -6,6 +7,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IATSE.EventContacts.Services.Controllers
 {
+    [ApiController]
+    [Route("[controller]")]
+    [Authorize]
     public class EventContactsController : ControllerBase
     {
         private readonly IWebHostEnvironment _environment;

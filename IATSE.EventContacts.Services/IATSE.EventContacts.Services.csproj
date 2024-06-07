@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <PackageReference Include="IATSE.Common.Library" Version="1.0.28" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="6.0.12" />
     <PackageReference Include="Microsoft.AspNetCore.OData" Version="8.0.11" />
     <PackageReference Include="Microsoft.AspNetCore.OData.NewtonsoftJson" Version="8.0.4" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
