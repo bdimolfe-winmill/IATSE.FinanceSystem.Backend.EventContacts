@@ -12,6 +12,7 @@ namespace IATSE.EventContacts.Entities.Queries
         public virtual string? MiddleName { get; set; }
         public virtual string? LastName { get; set; }
         public virtual string? Email { get; set; }
+        public virtual string? EventTitle { get; set; }
         public virtual string? Address1 { get; set; }
         public virtual string? Address2 { get; set; }
         public virtual string? City { get; set; }
