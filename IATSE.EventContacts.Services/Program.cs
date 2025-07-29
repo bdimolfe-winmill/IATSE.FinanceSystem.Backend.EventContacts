@@ -5,6 +5,7 @@ using IATSE.Common.Library.APIFilters;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using IATSE.Common.Library;
 
 namespace IATSE.EventContacts.Services
 {
@@ -14,9 +15,15 @@ namespace IATSE.EventContacts.Services
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            AzureSecretHelper secretHelper = new AzureSecretHelper(
+                ServiceHelper.GetAppSetting("keyVaultName"),
+                ServiceHelper.GetAppSetting("Tenant"),
+                ServiceHelper.GetAppSetting("ClientId"),
+                ServiceHelper.GetAppSetting("ClientSecret")
+            );
 
             // Add services to the container.
-             builder.Services.AddControllers(options =>
+            builder.Services.AddControllers(options =>
             {
                 options.Filters.Add(typeof(RBACFilter));
                 options.Filters.Add(typeof(ExceptionHandlingFilter));
@@ -40,7 +47,7 @@ namespace IATSE.EventContacts.Services
                     ValidateAudience = true,
                     ValidAudience = builder.Configuration["Jwt:Audience"],
                     ValidIssuer = builder.Configuration["Jwt:Issuer"],
-                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]))
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretHelper.GetSecret("JwtKey")))
                 };
             });
             var app = builder.Build();
