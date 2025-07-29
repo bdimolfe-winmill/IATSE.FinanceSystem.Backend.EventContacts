@@ -40,7 +40,7 @@ namespace IATSE.EventContacts.Repository
 
                 try
                 {
-                    _connectionString = secretHelper.GetSecret("");
+                    _connectionString = secretHelper.GetSecret("ApplicationDbContext");
                 }
                 catch (Exception)
                 {

@@ -367,26 +367,26 @@ namespace IATSE.EventContacts.Services.Controllers
             }
         }
 
-        [HttpPost("queries/AzureKeyTest")]
-        [EnableQuery(MaxExpansionDepth = 5)]
-        public ActionResult<String> AzureKeyTest()
-        {
-            AzureSecretHelper secretHelper = new AzureSecretHelper(
-                ServiceHelper.GetAppSetting("keyVaultName"),
-                ServiceHelper.GetAppSetting("Tenant"),
-                ServiceHelper.GetAppSetting("ClientId"),
-                ServiceHelper.GetAppSetting("ClientSecret")
-                );
+        //[HttpPost("queries/AzureKeyTest")]
+        //[EnableQuery(MaxExpansionDepth = 5)]
+        //public ActionResult<String> AzureKeyTest()
+        //{
+        //    AzureSecretHelper secretHelper = new AzureSecretHelper(
+        //        ServiceHelper.GetAppSetting("keyVaultName"),
+        //        ServiceHelper.GetAppSetting("Tenant"),
+        //        ServiceHelper.GetAppSetting("ClientId"),
+        //        ServiceHelper.GetAppSetting("ClientSecret")
+        //        );
 
-            try
-            {
-                return Ok(secretHelper.GetSecret("TestKey"));
-            }
-            catch (Exception ex) 
-            {
-                return Ok(ex.ToString());
-            }
-        }
+        //    try
+        //    {
+        //        return Ok(secretHelper.GetSecret("TestKey"));
+        //    }
+        //    catch (Exception ex) 
+        //    {
+        //        return Ok(ex.ToString());
+        //    }
+        //}
 
     }
 }
