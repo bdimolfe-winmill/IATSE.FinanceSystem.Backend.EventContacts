@@ -1,4 +1,5 @@
-﻿using IATSE.EventContacts.Repository;
+﻿using IATSE.Common.Library;
+using IATSE.EventContacts.Repository;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OData.Query;
@@ -363,6 +364,27 @@ namespace IATSE.EventContacts.Services.Controllers
             catch (Exception ex)
             {
                 return null;
+            }
+        }
+
+        [HttpPost("queries/AzureKeyTest")]
+        [EnableQuery(MaxExpansionDepth = 5)]
+        public ActionResult<String> AzureKeyTest()
+        {
+            AzureSecretHelper secretHelper = new AzureSecretHelper(
+                ServiceHelper.GetAppSetting("keyVaultName"),
+                ServiceHelper.GetAppSetting("Tenant"),
+                ServiceHelper.GetAppSetting("ClientId"),
+                ServiceHelper.GetAppSetting("ClientSecret")
+                );
+
+            try
+            {
+                return Ok(secretHelper.GetSecret("TestKey"));
+            }
+            catch (Exception ex) 
+            {
+                return Ok(ex.ToString());
             }
         }
 
