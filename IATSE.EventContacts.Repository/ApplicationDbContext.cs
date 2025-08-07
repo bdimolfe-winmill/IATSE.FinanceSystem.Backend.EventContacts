@@ -1,16 +1,18 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using IATSE.Common.Library;
 
 namespace IATSE.EventContacts.Repository
 {
     public class ApplicationDbContext : DbContext
     {
         protected readonly IConfiguration _configuration;
+        AzureSecretHelper secretHelper = new AzureSecretHelper(
+                ServiceHelper.GetAppSetting("keyVaultName"),
+                ServiceHelper.GetAppSetting("Tenant"),
+                ServiceHelper.GetAppSetting("ClientId"),
+                ServiceHelper.GetAppSetting("ClientSecret")
+                );
 
         public ApplicationDbContext(IConfiguration options)
         {
@@ -38,7 +40,7 @@ namespace IATSE.EventContacts.Repository
 
                 try
                 {
-                    _connectionString = configuration.GetConnectionString("IATSE.EventContacts.ApplicationDbContext");
+                    _connectionString = secretHelper.GetSecret("ApplicationDbContext");
                 }
                 catch (Exception)
                 {
